@@ -5,14 +5,14 @@
     zsh-history-substring-search
 
     comma
-    git btop fd ncdu
+    git git-lfs git-xet btop fd ncdu
     fastfetch ripgrep vim wget
     pfetch zstd p7zip
     nix-output-monitor nixos-rebuild-ng
 
     texliveFull typst
     pandoc marp-cli
-    yt-dlp
+    ffmpeg python314Packages.yt-dlp
     exercism
   ];
 

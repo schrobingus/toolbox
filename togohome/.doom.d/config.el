@@ -22,7 +22,7 @@
 ;; refresh your font settings. If Emacs still can't find your font, it likely
 ;; wasn't installed correctly. Font issues are rarely Doom issues!
 ;;
-;; TODO: install SF Mono on the flake
+;; DONE: install SF Mono on the flake
 ;; (setq doom-font (if (eq system-type 'darwin)
 ;;                     (font-spec :family "SF Mono" :size 13)
 ;;                   (font-spec :family "GeistMono Nerd Font" :size 15))
@@ -58,6 +58,10 @@
 (pixel-scroll-precision-mode 1) ;; Enable smooth scrolling.
 (+global-word-wrap-mode 1) ;; Enable word wrapping (the Doom way).
 (setq make-cursor-line-fully-visible t) ;; Cursor line must always be visible (don't go under modeline).
+
+;; Make it so that dired shows `.' and `..'.
+(after! dired
+  (remove-hook! 'dired-mode-hook #'dired-omit-mode))
 
 ;; Do not highlight lines or display line numbers in anything but `prog-mode'.
 (setq global-hl-line-modes '(prog-mode))
@@ -104,62 +108,28 @@
   (eshell/alias "allah" "sudo $@*"))
 (add-hook 'eshell-mode-hook #'eshell-bingus-aliases)
 
-;; Bind `;` to `:` in NORMAL mode.
-(map! :n ";" #'evil-ex)
-
-;; Bind C-{HJKL} for navigation in INSERT mode.
-(map! :i "C-h" #'backward-char)
-(map! :i "C-j" #'next-line)
-(map! :i "C-k" #'previous-line)
-(map! :i "C-l" #'forward-char)
-
-;; Enact Magit horizontal movement on Emacs.
-(map! :after magit
-      :map magit-mode-map
-      :nv "h" #'evil-backward-char
-      :nv "l" #'evil-forward-char)
-
-;; Assign Evil's delete function to the black hole register.
-;; In other words, disabling yank on delete.
-(defun bb/evil-delete (orig-fn beg end &optional type _ &rest args)
-  (apply orig-fn beg end type ?_ args))
-(advice-add 'evil-delete :around 'bb/evil-delete)
-
-;; Install Evil Escape to escape from INSERT to NORMAL when pressing `jk`.
-(use-package! evil-escape
-  :custom
-  (evil-escape-key-sequence "jk")
-  (evil-escape-delay 0.5)
-  (evil-escape-excluded-states
-   '(normal visual multiedit emacs motion))
-  :config
-  (evil-escape-mode 1))
+;; Disable universal god mode, and enable god local on C-RET.
+(god-mode-all -1)
+(map! "C-<return>" #'god-local-mode
+      "C-RET"      #'god-local-mode)
 
 ;; Enable Avy. Bindings should be akin to leap.nvim.
 ;; TODO: extend so it's more than a leap plugin here. consider casual avy
-(use-package! avy
-  :custom
-  (avy-all-windows t)
-  :config
-  (map! :n "s" #'evil-avy-goto-char-2-below)
-  (map! :n "S" #'evil-avy-goto-char-2-above))
+;; (use-package! avy
+;;   :custom
+;;   (avy-all-windows t)
+;;   :config
+;;   (map! :n "s" #'evil-avy-goto-char-2-below)
+;;   (map! :n "S" #'evil-avy-goto-char-2-above))
 
 ;; Configure and enable the clanker commander.
-(use-package! agent-shell
-  :config
-  (map! :map agent-shell-mode-map
-        :i "RET" #'newline
-        :n "RET" #'comint-send-input)
-  (add-hook 'diff-mode-hook
-            (lambda ()
-              (when (string-match-p "\\*agent-shell-diff\\*" (buffer-name))
-                (evil-emacs-state)))))
+(use-package! agent-shell)
 
 ;; Configure and enable Aggressive Indent Mode, and disable Electric Indent Mode.
 (use-package! aggressive-indent
   :config
-  (add-to-list 'aggressive-indent-protected-commands 'evil-undo)
-  (add-to-list 'aggressive-indent-excluded-modes 'f90-mode) ;; Cursor jumping occurs in Fortran specifically.
+  (add-to-list 'aggressive-indent-excluded-modes 'f90-mode)
+  (add-to-list 'aggressive-indent-excluded-modes 'gdscript-mode)
   (electric-indent-mode 0)
   (global-aggressive-indent-mode 1))
 
@@ -219,7 +189,9 @@
   :custom (eat-term-name "xterm-256color")
   :init
   (add-hook 'eshell-load-hook #'eat-eshell-mode)
-  (add-hook 'eshell-load-hook #'eat-eshell-visual-command-mode))
+  (add-hook 'eshell-load-hook #'eat-eshell-visual-command-mode)
+  (add-hook 'eat-mode-hook    (visual-line-mode -1))
+  (unmap! eat-semi-char-mode-map "M-w"))
 
 ;; Make a function for automatic light/dark theming, and enact on macOS when available.
 (defun load-doom-flexoki-dynamically (appearance)

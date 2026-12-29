@@ -2,35 +2,43 @@
 
 let
 
-  # For Emacs 30.2 on Darwin, Emacs Plus Commit b7f4710.
+  # For Emacs 31 on Darwin, Emacs Plus Commit f0aa81d.
   # These are specifically only for Darwin.
   emacsPlusPatches = [
     # COMMUNITY PATCHES
     (pkgs.fetchpatch { # Unfuck the TTY/PTY buffer on macOS with aggressive read buffering.
-      url    = "https://raw.githubusercontent.com/d12frosted/homebrew-emacs-plus/b7f47101868eeda09ec75251eabb0cce7446abb2/community/patches/aggressive-read-buffering/emacs-30.patch";
-      sha256 = "sha256-WzPfcgF0IGU8jlEjU6Bryo4u/GZNpbr5B26qEpIhi5o=";
+      url = "https://raw.githubusercontent.com/d12frosted/homebrew-emacs-plus/f0aa81d334b739e6fc467b1dfa36e8e2bbd36226/community/patches/aggressive-read-buffering/emacs-31.patch";
+      sha256 = "sha256-4w8/310XDuLROZfiwxfnqmBWZtinIT3EomcKLh8d58A=";
     })
 
     # DEFAULT PATCHES
-    (pkgs.fetchpatch { # Fix lag when scrolling on Tahoe.
-      url    = "https://raw.githubusercontent.com/d12frosted/homebrew-emacs-plus/b7f47101868eeda09ec75251eabb0cce7446abb2/patches/emacs-30/fix-macos-tahoe-scrolling.patch";
-      sha256 = "sha256-Hf9oZ5ImBnxTLa6yS02UDzBEgJEGAwNq/svJ3S35uKw=";
+    (pkgs.fetchpatch { # Fix window freezing without cursor pinwheel.
+      url = "https://raw.githubusercontent.com/d12frosted/homebrew-emacs-plus/f0aa81d334b739e6fc467b1dfa36e8e2bbd36226/patches/emacs-31/fix-ns-appdefined-window.patch";
+      sha256 = "sha256-OzE5NCneQ1TQwGUMBhW/FSJJsoJ+EiTX0Ot0WSvVxfc=";
+    })
+    (pkgs.fetchpatch { # Fix the window not focusing on launch.
+      url = "https://raw.githubusercontent.com/d12frosted/homebrew-emacs-plus/f0aa81d334b739e6fc467b1dfa36e8e2bbd36226/patches/emacs-31/fix-ns-launch-focus.patch";
+      sha256 = "sha256-l8infGnGXAQxBbRz/D+J1RgcSQupnvUj/wKPEQ6ezmA=";
+    })
+    (pkgs.fetchpatch { # Fix font lookup crashing during frame layout redisplay.
+      url = "https://raw.githubusercontent.com/d12frosted/homebrew-emacs-plus/f0aa81d334b739e6fc467b1dfa36e8e2bbd36226/patches/emacs-31/fix-ns-layout-crash.patch";
+      sha256 = "sha256-pIx1yLiFVxVKFAlejTZaCiJB5pJLAfSJljysdQDlitQ=";
+    })
+    (pkgs.fetchpatch { # Fix crash related to scrolling on Mac.
+      url = "https://raw.githubusercontent.com/d12frosted/homebrew-emacs-plus/f0aa81d334b739e6fc467b1dfa36e8e2bbd36226/patches/emacs-31/fix-ns-scroll-crash.patch";
+      sha256 = "sha256-syC9un5Vy1+bmBWIc+TEwTCM/nfPIxd4IhWYdEfP4qE=";
     })
     (pkgs.fetchpatch { # Refresh x-colors during NS initialization.
-      url    = "https://raw.githubusercontent.com/d12frosted/homebrew-emacs-plus/b7f47101868eeda09ec75251eabb0cce7446abb2/patches/emacs-30/fix-ns-x-colors.patch";
+      url = "https://raw.githubusercontent.com/d12frosted/homebrew-emacs-plus/f0aa81d334b739e6fc467b1dfa36e8e2bbd36226/patches/emacs-31/fix-ns-x-colors.patch";
       sha256 = "sha256-oe3DFgEXwp0cZJl+ufWqTonaeWSliikTRsVDNbcy4Yw=";
     })
-    (pkgs.fetchpatch { # Fix window role, for window managers detecting Emacs frames.
-      url    = "https://raw.githubusercontent.com/d12frosted/homebrew-emacs-plus/b7f47101868eeda09ec75251eabb0cce7446abb2/patches/emacs-28/fix-window-role.patch";
-      sha256 = "sha256-+z/KfsBm1lvZTZNiMbxzXQGRTjkCFO4QPlEK35upjsE=";
-    })
     (pkgs.fetchpatch { # Provide an undecorated frame with rounded corners.
-      url    = "https://raw.githubusercontent.com/d12frosted/homebrew-emacs-plus/b7f47101868eeda09ec75251eabb0cce7446abb2/patches/emacs-30/round-undecorated-frame.patch";
-      sha256 = "sha256-fesZ0H3LO6T2AiRV8ASozKxZBpvVzwLEcLDy6rctR6c=";
+      url = "https://raw.githubusercontent.com/d12frosted/homebrew-emacs-plus/f0aa81d334b739e6fc467b1dfa36e8e2bbd36226/patches/emacs-31/round-undecorated-frame.patch";
+      sha256 = "sha256-KCMEvJzN1OkwFYoMLpZghvdeoO1Ckcxk3Mo19YAf850=";
     })
     (pkgs.fetchpatch { # Make Emacs aware of light / dark mode changes.
-      url    = "https://raw.githubusercontent.com/d12frosted/homebrew-emacs-plus/b7f47101868eeda09ec75251eabb0cce7446abb2/patches/emacs-30/system-appearance.patch";
-      sha256 = "sha256-3QLq91AQ6E921/W9nfDjdOUWR8YVsqBAT/W9c1woqAw=";
+      url = "https://raw.githubusercontent.com/d12frosted/homebrew-emacs-plus/b7f47101868eeda09ec75251eabb0cce7446abb2/patches/emacs-31/system-appearance.patch";
+      sha256 = "sha256-4+2U+4+2tpuaThNJfZOjy1JPnneGcsoge9r+WpgNDko=";
     })
   ];
 
@@ -57,8 +65,8 @@ let
 
   emacsPackage =
     if pkgs.stdenv.hostPlatform.isLinux
-    then pkgs-stable.emacs30-pgtk
-    else pkgs-stable.emacs30;
+    then pkgs-stable.emacs31-pgtk
+    else pkgs-stable.emacs31;
 
 in {
   environment.systemPackages = [ (emacsPackage.overrideAttrs (oldAttrs: {

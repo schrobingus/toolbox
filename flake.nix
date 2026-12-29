@@ -3,18 +3,18 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    nixpkgs-stable.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs-stable.url = "github:NixOS/nixpkgs/nixos-26.11";
     nix-darwin = {
       url = "github:nix-darwin/nix-darwin";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    lem = {
-      url = "github:lem-project/lem";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     hjem = {
       url = "github:feel-co/hjem";
       inputs.nixpkgs.follows = "nixpkgs";
+    };
+    minimal-emacs-d = {
+      url = "github:jamescherti/minimal-emacs.d";
+      flake = false;
     };
     apple-fonts = {
       url = "github:Lyndeno/apple-fonts.nix";
@@ -24,9 +24,12 @@
       url = "github:Diax170/scroll-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    nix-strix-halo = { # Contains some not-broken MLX packages.
+      url = "github:hellas-ai/nix-strix-halo";
+    };
   };
 
-  outputs = { self, nixpkgs, nixpkgs-stable, nix-darwin, hjem, scroll, ... } @ inputs: let
+  outputs = { self, nixpkgs, nixpkgs-stable, nix-darwin, hjem, minimal-emacs-d, scroll, nix-strix-halo, ... } @ inputs: let
     lib = nixpkgs.lib;
 
     mkSystem = { target, builder, baseModule, specialArgs ? {} }:
@@ -88,10 +91,9 @@
 
           ./nix/default.nix
           ./nix/programs/cli.nix
-          ./nix/programs/clankers.nix
+          ./nix/programs/slop-machines.nix
           ./nix/programs/dev.nix
           ./nix/programs/emacs.nix
-          ./nix/programs/lem.nix
           ./nix/fonts.nix
           ./nix/hjem.nix
 
@@ -119,7 +121,6 @@
           ./nix/programs/cli.nix
           ./nix/programs/dev.nix
           ./nix/programs/emacs.nix
-          ./nix/programs/lem.nix
           ./nix/fonts.nix
           ./nix/hjem.nix
 
@@ -137,13 +138,13 @@
         system = "aarch64-darwin";
         extraModules = [
           hjem.darwinModules.default
+          nix-strix-halo.darwinModules.default
 
           ./nix/default.nix
           ./nix/programs/cli.nix
-          ./nix/programs/clankers.nix
+          ./nix/programs/slop-machines.nix
           ./nix/programs/dev.nix
           ./nix/programs/emacs.nix
-          ./nix/programs/lem.nix
           ./nix/fonts.nix
           ./nix/hjem.nix
 

@@ -21,7 +21,8 @@ window-padding-y = 8
 adjust-cell-width = -5%
 
 macos-option-as-alt = true
-macos-titlebar-style = "tabs"
+macos-titlebar-style = "transparent"
+# macos-titlebar-style = "tabs"
 
 keybind = alt+h=goto_split:left
 keybind = alt+l=goto_split:right

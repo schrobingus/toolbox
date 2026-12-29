@@ -1,4 +1,4 @@
-{ lib, self, homeDirectory, toolboxDirectory, copyToGoHome, ... }:
+{ inputs, lib, self, homeDirectory, toolboxDirectory, copyToGoHome, ... }:
 
 let
   deployToGoHome = lib.mapAttrs (_: value: value // {
@@ -33,7 +33,14 @@ in {
           "ghostty/themes/flexoki-dark-bingus".source  = src ".config/ghostty/themes/flexoki-dark-bingus";
           "ghostty/themes/flexoki-light-bingus".source = src ".config/ghostty/themes/flexoki-light-bingus";
         };
-        files = deployToGoHome {
+        files = {
+          # Link the base `minimal-emacs.d`, so my configuration gets picked up.
+          ".emacs.d/early-init.el".source = "${inputs.minimal-emacs-d}/early-init.el";
+          ".emacs.d/init.el".source       = "${inputs.minimal-emacs-d}/init.el";
+        } // deployToGoHome {
+          ".emacs.d/pre-init.el".source  = src ".emacs.d/pre-init.el";
+          ".emacs.d/post-init.el".source = src ".emacs.d/post-init.el";
+
           ".doom.d/config.el".source   = src ".doom.d/config.el";
           ".doom.d/init.el".source     = src ".doom.d/init.el";
           ".doom.d/packages.el".source = src ".doom.d/packages.el";

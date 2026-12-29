@@ -2,6 +2,6 @@
 
 {
   environment.systemPackages = with pkgs; [
-    xcodes utm
+    cocoapods xcodes utm
   ];
 }
